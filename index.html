@@ -37,7 +37,7 @@ addEventListener('touchend', wide, {capture: true});
 addEventListener('contextmenu', e => e.preventDefault());
 const missing = Engine.getMissingFeatures({threads: false});
 if (missing.length) note.textContent = '이 브라우저에서는 열 수 없습니다. ' + missing.join(', ');
-else engine.startGame({onProgress: (now, all) => { if (all) document.getElementById('fill').style.width = now / all * 100 + '%'; }})
+else engine.startGame({onProgress: (now, all) => { const bar = document.getElementById('fill'); if (all && bar) bar.style.width = now / all * 100 + '%'; }})
 	.then(() => wait.remove(), e => { note.textContent = '열지 못했습니다. ' + e; });
 </script>
 </body>
